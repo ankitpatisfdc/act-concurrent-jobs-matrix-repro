@@ -1,0 +1,17 @@
+name: repro
+on: push
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        leg:
+          - 1
+          - 2
+          - 3
+          - 4
+    steps:
+      - run: |
+          echo "leg ${{ matrix.leg }} start $(date +%T)"
+          sleep 5
+          echo "leg ${{ matrix.leg }} end   $(date +%T)"
